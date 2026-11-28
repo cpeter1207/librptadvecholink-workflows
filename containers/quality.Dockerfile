@@ -1,7 +1,8 @@
 FROM ghcr.io/cpeter1207/rptadv-codecs-quality-debian13:latest AS jitter-build
 COPY --from=jitter . /source/
 WORKDIR /source
-RUN CARGO_BUILD_JOBS=2 cargo +1.85.0 build --locked --release -p rptadv-jitter-adapter
+RUN rustup toolchain install 1.88.0 --profile minimal && \
+    CARGO_BUILD_JOBS=2 cargo +1.88.0 build --locked --release -p rptadv-jitter-adapter
 
 FROM ghcr.io/cpeter1207/rptadv-codecs-quality-debian13:latest
 LABEL org.opencontainers.image.source="https://github.com/cpeter1207/librptadvecholink-workflows"
